@@ -182,7 +182,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy(prodCors,
     builder =>
     {
-        builder.WithOrigins("https://poketeams.com", "https://poketeams.com/")
+        builder.WithOrigins("https://poketeams.com", "https://poketeams.com/", "https://www.poketeams.com")
         .AllowAnyHeader()
         .AllowAnyMethod()
         .AllowCredentials();
