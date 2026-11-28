@@ -7,7 +7,7 @@ on:
 
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     env:
       DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
@@ -40,6 +40,7 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.x'
+          global-json-file: global.json
 
       - name: Restore dependencies
         run: dotnet restore

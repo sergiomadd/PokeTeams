@@ -21,8 +21,10 @@ using api.Services;
 
 namespace api.Test.Integration
 {
-    public class AppInstance : WebApplicationFactory<Program>, IDisposable
+    public class AppInstance : WebApplicationFactory<Program>
     {
+        private bool _isDatabaseDeleted;
+
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
             builder.UseEnvironment("Test");
@@ -38,7 +40,7 @@ namespace api.Test.Integration
                     .AddEnvironmentVariables()
                     .AddUserSecrets<AppInstance>()
                     .SetBasePath(Directory.GetCurrentDirectory())
-                    .AddJsonFile("appsettings.Test.json", optional: true, reloadOnChange: true)
+                    .AddJsonFile("appsettings.Test.json", optional: true, reloadOnChange: false)
                     .Build();
 
                 //Forget the connection string and options of real db
@@ -120,13 +122,19 @@ namespace api.Test.Integration
             }
         }
 
-        public void Dispose()
+        public override async ValueTask DisposeAsync()
         {
-            using (var scope = this.Services.CreateScope())
+            //Base disposal re-enters this method after the host is gone, so only delete once
+            if (!_isDatabaseDeleted)
             {
-                var context = scope.ServiceProvider.GetRequiredService<PokeTeamContext>();
-                context.Database.EnsureDeleted();
+                _isDatabaseDeleted = true;
+                using (var scope = this.Services.CreateScope())
+                {
+                    var context = scope.ServiceProvider.GetRequiredService<PokeTeamContext>();
+                    await context.Database.EnsureDeletedAsync();
+                }
             }
+            await base.DisposeAsync();
         }
 
         public User GetTestLoggedUser()
@@ -159,7 +167,7 @@ namespace api.Test.Integration
                 .AddEnvironmentVariables()
                 .AddUserSecrets<AppInstance>()
                 .SetBasePath(Directory.GetCurrentDirectory())
-                .AddJsonFile("appsettings.Development.json", optional: true, reloadOnChange: true)
+                .AddJsonFile("appsettings.Development.json", optional: true, reloadOnChange: false)
                 .Build();
             var key = configuration["Jwt:Secret"]!;
             var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key));

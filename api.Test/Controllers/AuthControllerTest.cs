@@ -30,7 +30,7 @@ namespace api.Test.Controllers
         public async Task RefreshToken_ReturnsBadRequest_NoRefreshToken()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var uri = "refresh";
             var user = _instance.GetTestAuthLoggedUser();
 
@@ -51,7 +51,7 @@ namespace api.Test.Controllers
         public async Task RefreshToken_ReturnsBadRequest_NoPrincipal()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var uri = "refresh";
             var user = _instance.GetTestAuthLoggedUser();
 
@@ -76,7 +76,7 @@ namespace api.Test.Controllers
         public async Task RefreshToken_ReturnsBadRequest_NoUser()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var uri = "refresh";
             var user = _instance.GetTestAuthLoggedUser();
 
@@ -105,7 +105,7 @@ namespace api.Test.Controllers
         public async Task RefreshToken_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var uri = "refresh";
             var user = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -144,7 +144,7 @@ namespace api.Test.Controllers
         public async Task GetLoggedUser_ReturnsBadRequest()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var uri = "logged";
 
             var client = _instance.CreateClient();
@@ -170,7 +170,7 @@ namespace api.Test.Controllers
         public async Task GetLoggedUser_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "logged";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -203,7 +203,7 @@ namespace api.Test.Controllers
         public async Task GetLoggedUserEmail_ReturnsBadRequest()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var uri = "email";
 
             var client = _instance.CreateClient();
@@ -229,7 +229,7 @@ namespace api.Test.Controllers
         public async Task GetLoggedUserEmail_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "email";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -264,7 +264,7 @@ namespace api.Test.Controllers
         public async Task LogIn_ReturnsBadRequest_Invalid()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "login";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -296,7 +296,7 @@ namespace api.Test.Controllers
         public async Task LogIn_ReturnsBadRequest_UserNotFound()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "login";
 
             LogInDTO body = new LogInDTO()
@@ -321,7 +321,7 @@ namespace api.Test.Controllers
         public async Task LogIn_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "login";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -373,7 +373,7 @@ namespace api.Test.Controllers
         public async Task SignUp_ReturnsBadRequest()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "signup";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -406,7 +406,7 @@ namespace api.Test.Controllers
         public async Task SignUp_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "signup";
             var authUser = _instance.GetTestAuthLoggedUser();
 
@@ -450,7 +450,7 @@ namespace api.Test.Controllers
         public async Task LogOut_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "logout";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -498,7 +498,7 @@ namespace api.Test.Controllers
         public async Task UpdateUserName_ReturnsBadRequest_WrongData()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/username";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -533,7 +533,7 @@ namespace api.Test.Controllers
         public async Task UpdateUserName_ReturnsBadRequest_UsernameTaken()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/username";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -568,7 +568,7 @@ namespace api.Test.Controllers
         public async Task UpdateUserName_ReturnsBadRequest_NoUserLogged()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/username";
 
             string newUserName = "testAuthUserName2";
@@ -600,7 +600,7 @@ namespace api.Test.Controllers
         public async Task UpdateUserName_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/username";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -640,7 +640,7 @@ namespace api.Test.Controllers
         public async Task UpdateEmail_ReturnsBadRequest_WrongData()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/email";
 
             UserUpdateDTO body = new UserUpdateDTO()
@@ -671,7 +671,7 @@ namespace api.Test.Controllers
         public async Task UpdateEmail_ReturnsBadRequest_EmailTaken()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/email";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -706,7 +706,7 @@ namespace api.Test.Controllers
         public async Task UpdateEmail_ReturnsBadRequest_NoUserLogged()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/email";
 
             string newEmail = "testAuth2@gmail.com";
@@ -738,7 +738,7 @@ namespace api.Test.Controllers
         public async Task UpdateEmail_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/email";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -781,7 +781,7 @@ namespace api.Test.Controllers
         public async Task GetEmailConfirmationCode_ReturnsBadRequest_NoUserLogged()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "code";
 
             var client = _instance.CreateClient();
@@ -807,7 +807,7 @@ namespace api.Test.Controllers
         public async Task GetEmailConfirmationCode_ReturnsBadRequest_NoEmail()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "code";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -838,7 +838,7 @@ namespace api.Test.Controllers
         public async Task GetEmailConfirmationCode_ReturnsBadRequest_EmailConfirmed()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "code";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -869,7 +869,7 @@ namespace api.Test.Controllers
         public async Task GetEmailConfirmationCode_ReturnsBadRequest_SendingError()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "code";
             var authUser = _instance.GetTestAuthLoggedUser();
             authUser.Email = "error@gmail.com";
@@ -900,7 +900,7 @@ namespace api.Test.Controllers
         public async Task GetEmailConfirmationCode_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "code";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -930,7 +930,7 @@ namespace api.Test.Controllers
         public async Task ConfirmEmail_ReturnsBadRequest_WrongData()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/code";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -969,7 +969,7 @@ namespace api.Test.Controllers
         public async Task ConfirmEmail_ReturnsBadRequest_NoUserLogged()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/code";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -1008,7 +1008,7 @@ namespace api.Test.Controllers
         public async Task ConfirmEmail_ReturnsBadRequest_ConfirmError()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/code";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -1047,7 +1047,7 @@ namespace api.Test.Controllers
         public async Task ConfirmEmail_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/code";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -1086,7 +1086,7 @@ namespace api.Test.Controllers
         public async Task UpdatePassword_ReturnsBadRequest_WrongData()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/password";
 
             UserUpdateDTO body = new UserUpdateDTO()
@@ -1118,7 +1118,7 @@ namespace api.Test.Controllers
         public async Task UpdatePassword_ReturnsBadRequest_NoUserLogged()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/password";
 
             UserUpdateDTO body = new UserUpdateDTO()
@@ -1150,7 +1150,7 @@ namespace api.Test.Controllers
         public async Task UpdatePassword_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/password";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -1198,7 +1198,7 @@ namespace api.Test.Controllers
         public async Task UpdateName_ReturnsBadRequest_WrongData()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/name";
 
             UserUpdateDTO body = new UserUpdateDTO()
@@ -1229,7 +1229,7 @@ namespace api.Test.Controllers
         public async Task UpdateName_ReturnsBadRequest_NoUserLogged()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/name";
 
             string newName = "Auth Test Name";
@@ -1261,7 +1261,7 @@ namespace api.Test.Controllers
         public async Task UpdateName_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/name";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -1304,7 +1304,7 @@ namespace api.Test.Controllers
         public async Task UpdatePicture_ReturnsBadRequest_WrongData()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/picture";
 
             UserUpdateDTO body = new UserUpdateDTO()
@@ -1335,7 +1335,7 @@ namespace api.Test.Controllers
         public async Task UpdatePicture_ReturnsBadRequest_NoUserLogged()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/picture";
 
             string newPicture = "bulbasaur";
@@ -1367,7 +1367,7 @@ namespace api.Test.Controllers
         public async Task UpdatePicture_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/picture";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -1410,7 +1410,7 @@ namespace api.Test.Controllers
         public async Task UpdateCountry_ReturnsBadRequest_WrongData()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/country";
 
             UserUpdateDTO body = new UserUpdateDTO()
@@ -1441,7 +1441,7 @@ namespace api.Test.Controllers
         public async Task UpdateCountry_ReturnsBadRequest_NoUserLogged()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/country";
 
             string newCountry = "es";
@@ -1473,7 +1473,7 @@ namespace api.Test.Controllers
         public async Task UpdateCountry_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/country";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -1516,7 +1516,7 @@ namespace api.Test.Controllers
         public async Task UpdateVisibility_ReturnsBadRequest_WrongData()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/visibility";
 
             UserUpdateDTO body = new UserUpdateDTO()
@@ -1547,7 +1547,7 @@ namespace api.Test.Controllers
         public async Task UpdateVisibility_ReturnsBadRequest_NoUserLogged()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/visibility";
 
             bool newVisibility = true;
@@ -1579,7 +1579,7 @@ namespace api.Test.Controllers
         public async Task UpdateVisibility_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/visibility";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -1622,7 +1622,7 @@ namespace api.Test.Controllers
         public async Task DeleteLoggedUser_ReturnsBadRequest()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "delete";
 
             var client = _instance.CreateClient();
@@ -1648,7 +1648,7 @@ namespace api.Test.Controllers
         public async Task DeleteLoggedUser_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "delete";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -1682,7 +1682,7 @@ namespace api.Test.Controllers
         public async Task DoesLoggedUserOwnTeam_ReturnsBadRequest_NoUserLogged()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var teamID = "testOwn";
             var uri = $"own/{teamID}";
             var authUser = _instance.GetTestAuthLoggedUser();
@@ -1715,7 +1715,7 @@ namespace api.Test.Controllers
         public async Task DoesLoggedUserOwnTeam_ReturnsUnauthorized()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var teamID = "testOwn";
             var uri = $"own/{teamID}";
             var authUser = _instance.GetTestAuthLoggedUser();
@@ -1756,7 +1756,7 @@ namespace api.Test.Controllers
         public async Task DoesLoggedUserOwnTeam_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var teamID = "testOwn";
             var uri = $"own/{teamID}";
             var authUser = _instance.GetTestAuthLoggedUser();
@@ -1799,7 +1799,7 @@ namespace api.Test.Controllers
         public async Task ForgotPassword_ReturnsBadRequest_WrondData()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "forgot";
 
             UserUpdateDTO body = new UserUpdateDTO()
@@ -1824,7 +1824,7 @@ namespace api.Test.Controllers
         public async Task ForgotPassword_ReturnsBadRequest_SendingError()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "forgot";
             var authUser = _instance.GetTestAuthLoggedUser();
             authUser.Email = "error@gmail.com";
@@ -1855,7 +1855,7 @@ namespace api.Test.Controllers
         public async Task ForgotPassword_ReturnsOk_NoUserWithEmail()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "forgot";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -1882,7 +1882,7 @@ namespace api.Test.Controllers
         public async Task ForgotPassword_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "forgot";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -1911,7 +1911,7 @@ namespace api.Test.Controllers
         public async Task ResetPassword_ReturnsBadRequest_WrongData()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/reset";
 
             UserUpdateDTO body = new UserUpdateDTO()
@@ -1938,7 +1938,7 @@ namespace api.Test.Controllers
         public async Task ResetPassword_ReturnsBadRequest_NoUserFound()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/reset";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -1973,7 +1973,7 @@ namespace api.Test.Controllers
         public async Task ResetPassword_ReturnsBadRequest_TokenError()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/reset";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -2008,7 +2008,7 @@ namespace api.Test.Controllers
         public async Task ResetPassword_ReturnsOk()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "update/reset";
             var authUser = _instance.GetTestAuthLoggedUser();
             var scope = _instance.Services.CreateScope();
@@ -2043,7 +2043,7 @@ namespace api.Test.Controllers
         public async Task ExternalLoginGoogle_ReturnsBadRequest_WrongData()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "signin-google";
 
             ExternalAuthDTO body = new ExternalAuthDTO()
@@ -2069,7 +2069,7 @@ namespace api.Test.Controllers
         public async Task ExternalLoginGoogle_ReturnsBadRequest_InvalidToken()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "signin-google";
 
             ExternalAuthDTO body = new ExternalAuthDTO()
@@ -2095,7 +2095,7 @@ namespace api.Test.Controllers
         public async Task ExternalLoginGoogle_ReturnsOk_CreatesNewUser()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "signin-google";
             GoogleJsonWebSignature.Payload? payload = await _instance.GenerateGooglePayload();
 
@@ -2134,7 +2134,7 @@ namespace api.Test.Controllers
         public async Task ExternalLoginGoogle_ReturnsOk_LogsIn()
         {
             //Arrange
-            var _instance = new AppInstance();
+            using var _instance = new AppInstance();
             var request = "signin-google";
             GoogleJsonWebSignature.Payload? payload = await _instance.GenerateGooglePayload();
             var authUser = _instance.GetTestAuthLoggedUser();
